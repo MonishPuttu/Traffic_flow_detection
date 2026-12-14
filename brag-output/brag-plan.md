@@ -24,14 +24,22 @@
 | 5 | 15.4–18.4 | **Observability** | `curl localhost:8000/prometheus` output |
 | 6 | 18.4–21.0 | **Outro** | "Traffic flow, measured." + GitHub link |
 
-## Voice-over version (43s)
-The final `brag.mp4` is the extended cut with narration. Voice: Kokoro TTS (`af_bella`), generated locally. Each scene's timeline was stretched to fit its line (entrances and transitions keep their original speed; only the hold in the middle of each scene slows down), the soundtrack was re-timed to match, and the music ducks under the voice. Some spellings below are written for the voice, e.g. "Ani-Talk", "R-x Check".
+## Recruiter cut (36 s, no narration)
+The current `brag.mp4` is aimed at recruiters and hiring managers: the product story above, then an engineering segment and a "Built by" end card. No voice-over.
 
-| # | Time | Narration |
-|---|------|-----------|
-| 1 | 0.0–4.3s | Every vehicle on the road. Detected, tracked, and counted. |
-| 2 | 4.3–10.9s | This is Traffic Flow Monitoring: live roadway analysis, with low-latency telemetry. |
-| 3 | 10.9–23.0s | YOLO v8 detects cars, trucks, buses and motorcycles. Deep Sort gives each one a stable ID across frames. And when a track crosses a lane line, it's counted. |
-| 4 | 23.0–33.2s | A live dashboard streams the annotated video, with performance metrics. Here, thirty-one frames per second, with twelve millisecond inference. |
-| 5 | 33.2–38.7s | Every metric is exposed to Prometheus, so you can graph it, and alert on it. |
-| 6 | 38.7–43.4s | Traffic flow, measured. Find it on GitHub. |
+| Time | Segment |
+|------|---------|
+| 0–18.4 s | Product cut (scenes above) |
+| 18.4–30.0 s | **Under the hood**: architecture (Video source → YOLOv8s detector / Box filters → DeepSORT tracker → Line-crossing counter → FastAPI / Prometheus) → **Why it's built this way** (3 decisions) → **Stack & results** |
+| 30.0–32.4 s | Product outro |
+| 32.4–end | **Built by Monish Puttu**: Software engineer · full-stack, AI & ML systems · this project shows Computer vision, Real-time video pipelines, Observability, Python backend · github.com/monishputtu · monishputtu.com |
+
+Engineering decisions shown:
+1. **Stability over raw accuracy** — Fixed the tracker's input format and require stable hits before counting, so one car is one count.
+2. **Filter noise before tracking** — Class-aware confidence and box-area filters keep trucks and buses while dropping false positives.
+3. **Tunable per camera** — Every threshold is an environment variable, with high-recall and high-precision presets. No code changes.
+
+Stack: Python, YOLOv8, DeepSORT, OpenCV, FastAPI, Prometheus, Grafana, Docker
+Metrics: 31.3 (FPS · live dashboard run); 12.06 ms (inference per frame); 0 (ID switches) — FPS and latency from the project's own dashboard run (GPU); street-clip counts from a CPU run.
+
+Sources for re-rendering are in `brag-output/src/` (composition, `tech.config.js`, `audio.json`); rebuild with the `project-showcase` skill's `recruiter_cut.py`.

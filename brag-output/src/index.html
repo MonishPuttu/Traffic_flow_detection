@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/manrope/500.css">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/manrope/600.css">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/manrope/700.css">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/manrope/800.css">
+<link rel="stylesheet" href="showcase/node_modules/@fontsource/jetbrains-mono/400.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#17202f;--mut:#627087;--line:#dbe2ea;--good:#2a7b61;--night:#0d1320}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--night);font-family:'Manrope',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.center{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(30,50,80,.08)}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:26px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--good)}
+.mono{font-family:'JetBrains Mono',monospace}
+.callout{display:flex;gap:20px;align-items:flex-start;margin-bottom:34px}
+.num{width:56px;height:56px;border-radius:14px;background:#e7f3ee;color:var(--good);font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ct{font-size:36px;font-weight:800;letter-spacing:-.01em}
+.cs{font-size:24px;color:var(--mut);margin-top:6px;line-height:1.4}
+</style></head>
+<body data-duration="21">
+
+<!-- S1 hook: real annotated footage 0-3.4 -->
+<div class="scene" data-scene="0,3.55" data-out="3.25,.3,fade">
+  <img id="fa" class="abs" style="left:0;top:0;width:1920px;height:1080px" data-kb="0,3.5,1.0,1.06,0,-20,0,-10">
+  <div class="abs" style="inset:0;background:linear-gradient(to top,rgba(13,19,32,.9) 0%,rgba(13,19,32,.35) 40%,rgba(13,19,32,0) 60%)"></div>
+  <div class="abs" style="left:90px;bottom:90px;color:#fff">
+    <div style="font-size:100px;font-weight:800;letter-spacing:-.03em;line-height:1.02" data-in="0.2,.5,up,40">Every vehicle.</div>
+    <div style="font-size:100px;font-weight:800;letter-spacing:-.03em;line-height:1.02;color:#7ee2b8" data-in="0.7,.5,up,40">Detected, tracked, counted.</div>
+  </div>
+  <div class="abs card" style="right:60px;top:60px;padding:20px 28px;display:flex;gap:28px;align-items:center" data-in="0.4,.45,down,30">
+    <div class="pill" style="border:none;padding:0;font-size:24px"><span class="dot"></span>Live</div>
+    <div class="mono" style="font-size:30px" id="hookCount">car: 0</div>
+  </div>
+</div>
+
+<!-- S2 reveal 3.4-6.6 -->
+<div class="scene center" data-scene="3.4,6.75" data-in="3.4,.3,fade" data-out="6.45,.3,fade" style="background:radial-gradient(1200px 500px at 50% 0%,#e3ecf7,transparent),var(--bg)">
+  <div class="pill" data-in="3.5,.4,down,20"><span class="dot"></span>Live Stream</div>
+  <div style="font-size:136px;font-weight:800;letter-spacing:-.04em;margin-top:34px" data-in="3.55,.55,blur">Traffic Flow Monitoring</div>
+  <div style="font-size:40px;color:var(--mut);margin-top:18px" data-in="3.9,.45,up,20">Live roadway analysis with low-latency performance telemetry</div>
+  <div style="display:flex;gap:14px;margin-top:48px" data-in="4.3,.45,up,20">
+    <span class="pill">YOLOv8</span><span class="pill">DeepSORT</span><span class="pill">OpenCV</span><span class="pill">FastAPI</span><span class="pill">Prometheus</span><span class="pill">Docker</span>
+  </div>
+</div>
+
+<!-- S3 how it works 6.6-11.2 -->
+<div class="scene" data-scene="6.6,11.35" data-in="6.6,.3,fade" data-out="11.05,.3,fade" style="background:var(--bg)">
+  <div class="card abs" style="left:70px;top:90px;width:1210px;height:900px;padding:18px" data-in="6.65,.5,up,50">
+    <img id="fb" style="width:1172px;height:614px;border-radius:12px;display:block;object-fit:cover">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding:0 10px">
+      <div style="font-size:24px;color:var(--mut)">Endpoint: <span class="mono">/video_feed</span></div>
+      <div class="mono" style="font-size:24px;color:var(--mut)" id="frameN"></div>
+    </div>
+    <div style="display:flex;gap:18px;margin-top:22px;padding:0 10px">
+      <div class="card" style="flex:1;padding:22px 26px;box-shadow:none"><div style="font-size:18px;color:var(--mut);letter-spacing:.08em;font-weight:700">CARS COUNTED</div><div style="font-size:52px;font-weight:800;margin-top:4px" id="carN">0</div></div>
+      <div class="card" style="flex:1;padding:22px 26px;box-shadow:none"><div style="font-size:18px;color:var(--mut);letter-spacing:.08em;font-weight:700">TRUCKS COUNTED</div><div style="font-size:52px;font-weight:800;margin-top:4px" id="truckN">0</div></div>
+      <div class="card" style="flex:1;padding:22px 26px;box-shadow:none"><div style="font-size:18px;color:var(--mut);letter-spacing:.08em;font-weight:700">ACTIVE TRACKS</div><div style="font-size:52px;font-weight:800;margin-top:4px" id="trkN">0</div></div>
+    </div>
+  </div>
+  <div class="abs" style="left:1350px;top:150px;width:500px">
+    <div style="font-size:60px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-bottom:50px" data-in="6.8,.45,up,30">How it counts</div>
+    <div class="callout" data-in="7.2,.4,up,20"><div class="num">1</div><div><div class="ct">YOLOv8 detects</div><div class="cs">cars, trucks, buses and motorcycles, with class-aware confidence thresholds</div></div></div>
+    <div class="callout" data-in="7.9,.4,up,20"><div class="num">2</div><div><div class="ct">DeepSORT tracks</div><div class="cs">a stable ID per vehicle across frames</div></div></div>
+    <div class="callout" data-in="8.6,.4,up,20"><div class="num">3</div><div><div class="ct">Lines count</div><div class="cs">a track crossing a lane line adds one to that lane's count</div></div></div>
+  </div>
+</div>
+
+<!-- S4 dashboard 11.2-15.4 -->
+<div class="scene" data-scene="11.2,15.55" data-in="11.2,.3,fade" data-out="15.25,.3,fade" style="background:var(--bg)">
+  <div class="abs" style="left:80px;top:70px;font-size:64px;font-weight:800;letter-spacing:-.02em" data-in="11.3,.45,up,30">Live telemetry, <span style="color:var(--good)">every 2 seconds.</span></div>
+  <div class="abs card" style="left:80px;top:210px;width:1400px;height:705px;overflow:hidden;padding:0" data-in="11.4,.55,up,60">
+    <img src="dash.webp" style="width:1400px;height:705px;display:block">
+  </div>
+  <div class="abs card" style="left:1510px;top:420px;padding:26px 30px;width:360px;border:2px solid var(--good)" data-in="12.6,.45,left,60">
+    <div style="font-size:20px;color:var(--mut);font-weight:700;letter-spacing:.08em">LIVE DASHBOARD RUN</div>
+    <div style="font-size:64px;font-weight:800;margin-top:6px">31.3 FPS</div>
+    <div style="font-size:26px;color:var(--mut);line-height:1.4">12.06 ms inference<br>15.82 ms tracking<br>0 ID switches</div>
+  </div>
+</div>
+
+<!-- S5 observability 15.4-18.4 -->
+<div class="scene" data-scene="15.4,18.55" data-in="15.4,.3,fade" data-out="18.25,.3,fade" style="background:var(--night);color:#e6edf3">
+  <div class="abs" style="left:120px;top:110px;font-size:72px;font-weight:800;letter-spacing:-.02em" data-in="15.5,.45,up,30">Scrape it. Graph it. <span style="color:#7ee2b8">Alert on it.</span></div>
+  <div class="abs" style="left:120px;top:250px;width:1680px;background:#131b2b;border:1px solid #243049;border-radius:18px;padding:34px 40px" data-in="15.65,.45,up,40">
+    <div class="mono" style="font-size:28px;color:#7d8b99;margin-bottom:18px">$ curl localhost:8000/prometheus</div>
+    <pre class="mono" id="prom" style="font-size:30px;line-height:1.65;color:#e6edf3"></pre>
+  </div>
+  <div class="abs mono" style="left:120px;top:900px;font-size:24px;color:#7d8b99" data-in="16.4,.4,up,10" id="promNote">Counts from a real CPU run of traffic_analysis.py on a 38-second street clip</div>
+</div>
+
+<!-- S6 outro 18.4-21 -->
+<div class="scene center" data-scene="18.4,21" data-in="18.4,.35,fade" style="background:radial-gradient(1200px 500px at 50% 0%,#e3ecf7,transparent),var(--bg)">
+  <div style="font-size:124px;font-weight:800;letter-spacing:-.04em;text-align:center;line-height:1.02" data-in="18.5,.5,up,30">Traffic flow,<br><span style="color:var(--good)">measured.</span></div>
+  <div class="pill mono" style="margin-top:46px;font-size:30px" data-in="18.9,.45,up,20">github.com/MonishPuttu/Traffic_flow_detection</div>
+</div>
+
+<script src="metrics.js"></script>
+<script src="showcase/engine.js"></script>
+<script>
+const {clamp}=B;
+const M=window.M||[], FINAL=window.FINAL||{};
+const pad=n=>String(n).padStart(4,'0');
+const fa=document.getElementById('fa'),fb=document.getElementById('fb');
+function setSrc(img,src){if(img.getAttribute('src')!==src)img.setAttribute('src',src);}
+const fc=FINAL.counts||{}, dbc=FINAL.detections_by_class||{};
+const PROM=[['# HELP vehicle_count_total Total vehicle count',''],['vehicle_count_total{type="car"}',(fc.car||0).toFixed(1)],['vehicle_count_total{type="truck"}',(fc.truck||0).toFixed(1)],['detections_by_class{class="car"}',(dbc.car||0).toFixed(1)],['detections_by_class{class="truck"}',(dbc.truck||0).toFixed(1)],['total_detections_total',(FINAL.total_detections||0).toFixed(1)],['id_switches_total',(FINAL.id_switches||0).toFixed(1)],['frame_count_total',(FINAL.frame_count||0).toFixed(1)]];
+document.getElementById('promNote').textContent=`Counts from a real CPU run of traffic_analysis.py on a 38-second street clip (${FINAL.frame_count||0} frames)`;
+window.onFrame=t=>{
+  if(t<3.55){const i=Math.min(108,Math.max(1,Math.floor(t*30)+1));setSrc(fa,'fa/'+pad(i)+'.jpg');
+    const m=M[Math.min(Math.floor((3.9+t)*24),M.length-1)]||{};const c=m.counts||{};document.getElementById('hookCount').textContent=`car: ${c.car||0}${c.truck?'  truck: '+c.truck:''}`;}
+  if(t>=6.6&&t<11.35){const lt=t-6.65;const i=Math.min(138,Math.max(1,Math.floor(lt*30)+1));setSrc(fb,'fb/'+pad(i)+'.jpg');
+    const m=M[Math.min(Math.floor((15.9+Math.max(0,lt))*24),M.length-1)]||{};const c=m.counts||{};
+    document.getElementById('carN').textContent=c.car||0;document.getElementById('truckN').textContent=c.truck||0;document.getElementById('trkN').textContent=m.active_tracks||0;document.getElementById('frameN').textContent='frame '+(m.frame_count||0);}
+  const n=Math.floor(clamp((t-16.0)/0.22,0,PROM.length));
+  document.getElementById('prom').innerHTML=PROM.slice(0,n).map(([k,v])=>k.startsWith('#')?`<span style="color:#7d8b99">${k}</span>`:`<span style="color:#9cdcfe">${k.replace(/\{.*\}/,s=>'<span style="color:#ce9178">'+s+'</span>')}</span> <span style="color:#7ee2b8">${v}</span>`).join('\n');
+};
+</script>
+</body></html>

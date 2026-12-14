@@ -1,0 +1,12 @@
+{"duration":21,"bpm":108,"root":47,
+ "progression":[[0,3,7,10],[-4,0,3,7],[-2,2,5,9],[-5,-2,2,5]],
+ "style":{"arp_div":4,"bass_pattern":[0,0.75,1.5,2,2.75,3.5],"snare_gain":0.7,"arp_order":[0,1,2,3,2,1,4,2]},
+ "sections":[[0,0.8,true],[3.4,0.5,false],[4.3,0.8,true],[18.4,0.5,false]],
+ "hits":[
+  {"t":0.05,"type":"impact","gain":0.8},{"t":0.3,"type":"whoosh","len":0.6,"gain":0.6},{"t":0.8,"type":"whoosh","len":0.5,"gain":0.5},
+  {"t":3.4,"type":"whoosh","len":0.6},{"t":3.55,"type":"chime","notes":[0,7,12],"gain":0.9},
+  {"t":6.6,"type":"whoosh","len":0.6},{"t":7.2,"type":"pop","note":0,"gain":0.6},{"t":7.9,"type":"pop","note":3,"gain":0.6},{"t":8.6,"type":"pop","note":7,"gain":0.6},
+  {"t":11.2,"type":"whoosh","len":0.6},{"t":12.6,"type":"chime","notes":[7,12,15],"gain":0.9},
+  {"t":15.4,"type":"whoosh","len":0.6},{"t":16.0,"type":"type","len":1.8,"rate":10,"gain":0.7},
+  {"t":18.4,"type":"whoosh","len":0.7},{"t":18.5,"type":"chime","notes":[0,3,7,12,15],"gain":1.1}
+ ],"fade_out":1.6}
